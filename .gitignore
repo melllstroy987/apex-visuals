@@ -1,0 +1,27 @@
+# Gradle & Loom caches
+.gradle/
+.gradle-user/
+build/
+out/
+
+# Minecraft runtime & mod configs
+run/
+ApexVisuals/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs & OS files
+*.log
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+.DS_Store
+Thumbs.db

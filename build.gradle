@@ -1,0 +1,56 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.18.3'
+}
+
+group = 'apexvisuals'
+version = '1.0.0'
+base { archivesName = 'apex-visuals' }
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+// Publish readable Java sources; only the runtime JAR needs Fabric's Minecraft mapping conversion.
+tasks.named('remapSourcesJar') { enabled = false }
+tasks.named('sourcesJar') { enabled = false }
+tasks.register('readableSourcesJar', Jar) {
+    archiveClassifier = 'sources'
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    from sourceSets.main.allSource
+}
+tasks.named('assemble') { dependsOn tasks.named('readableSourcesJar') }
+tasks.register('runclient') {
+    group = 'fabric'
+    description = 'Lowercase alias for runClient.'
+    dependsOn 'runClient'
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/apexvisuals.accesswidener')
+    runs {
+        client {
+            client()
+            runDir 'run'
+            programArgs '--username', 'Player'
+            vmArgs '--enable-native-access=ALL-UNNAMED'
+        }
+    }
+}
+

@@ -1,0 +1,60 @@
+{
+  "client": [
+    "AbstractClientPlayerEntityMixin",
+    "AccessibilityOnboardingScreenMixin",
+    "BlockRenderManagerMixin",
+    "ChatInputSuggestorMixin",
+    "ChatScreenMixin",
+    "ClientConnectionMixin",
+    "ClientPlayNetworkHandlerMixin",
+    "ClientPlayerAttackMixin",
+    "ClientWorldMixin",
+    "EntityRenderManagerMixin",
+    "EntityRendererMixin",
+    "EquipmentRendererMixin",
+    "FishingBobberEntityRendererMixin",
+    "GameOptionsMixin",
+    "GameRendererMixin",
+    "HandledScreenMixin",
+    "HeldItemRendererMixin",
+    "InGameHudMixin",
+    "InGameOverlayRendererMixin",
+    "ItemEntityRenderStateMixin",
+    "ItemEntityRendererMixin",
+    "ItemModelManagerMixin",
+    "KeyboardMixin",
+    "LevelLoadingScreenMixin",
+    "LightmapTextureManagerMixin",
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "MultiplayerServerListWidgetMixin",
+    "OrderedRenderCommandQueueMixin",
+    "ParticleManagerMixin",
+    "PlayerEntityRendererMixin",
+    "PlayerHeadModelRendererMixin",
+    "PlayerListHudMixin",
+    "PlayerSkinProviderMixin",
+    "ScreenMixin",
+    "SoundManagerMixin",
+    "SoundSystemMixin",
+    "ToastManagerMixin",
+    "ViaVersionProtocolMixin",
+    "WorldRendererBlockOutlineMixin",
+    "WorldRendererMixin"
+  ],
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "ItemCooldownManagerAccessor",
+    "LivingEntityMixin",
+    "TextVisitFactoryMixin"
+  ],
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "package": "apexvisuals.mixin",
+  "required": true,
+  "server": null
+}
